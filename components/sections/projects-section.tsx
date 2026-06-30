@@ -1,0 +1,182 @@
+"use client"
+
+import { useState } from "react"
+import { motion } from "framer-motion"
+import Image from "next/image"
+import { ExternalLink, ChevronLeft, ChevronRight } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import { projects, type ProjectStatus } from "@/data/projects"
+import { useScrollAnimation, fadeInUp, staggerContainer, staggerItem } from "@/hooks/use-scroll-animation"
+
+const statusVariant: Record<ProjectStatus, "production" | "mvp" | "development" | "study"> = {
+  Production: "production",
+  MVP: "mvp",
+  "In Development": "development",
+  "Study Case": "study",
+}
+
+function ProjectGallery({ images, title }: { images: string[]; title: string }) {
+  const [current, setCurrent] = useState(0)
+  const [imgError, setImgError] = useState(false)
+
+  const hasMultiple = images.length > 1
+
+  const prev = () => setCurrent((c) => (c - 1 + images.length) % images.length)
+  const next = () => setCurrent((c) => (c + 1) % images.length)
+
+  return (
+    <div className="relative aspect-video overflow-hidden bg-muted">
+      {imgError ? (
+        <div className="flex h-full items-center justify-center">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/20 text-lg font-bold font-mono text-primary">
+            {title.charAt(0)}
+          </div>
+        </div>
+      ) : (
+        <>
+          <Image
+            src={images[current] || images[0]}
+            alt={`${title}${hasMultiple ? ` - Imagem ${current + 1}` : ""}`}
+            fill
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            onError={() => setImgError(true)}
+          />
+          {hasMultiple && (
+            <>
+              <button
+                onClick={prev}
+                className="absolute left-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full bg-black/50 text-white/80 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-black/70"
+                aria-label="Imagem anterior"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                onClick={next}
+                className="absolute right-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full bg-black/50 text-white/80 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-black/70"
+                aria-label="Próxima imagem"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5">
+                {images.map((_, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => setCurrent(idx)}
+                    className={`h-1.5 rounded-full transition-all ${
+                      idx === current ? "w-4 bg-primary" : "w-1.5 bg-white/50 hover:bg-white/80"
+                    }`}
+                    aria-label={`Imagem ${idx + 1}`}
+                  />
+                ))}
+              </div>
+            </>
+          )}
+        </>
+      )}
+    </div>
+  )
+}
+
+export function ProjectsSection() {
+  const { ref, isInView } = useScrollAnimation()
+
+  return (
+    <section id="projects" className="relative py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <motion.div
+          ref={ref}
+          variants={fadeInUp}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+          className="mb-12 text-center"
+        >
+          <Badge variant="production" className="mb-4">
+            Projetos
+          </Badge>
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            Projetos em{" "}
+            <span className="text-gradient-accent">
+              Destaque
+            </span>
+          </h2>
+          <p className="mt-3 text-muted-foreground">
+            Produtos digitais que construí do zero ao deploy
+          </p>
+        </motion.div>
+
+        {projects.length === 0 ? (
+          <div className="flex flex-col items-center gap-3 py-20 text-center">
+            <div className="rounded-full border border-border bg-muted/50 p-4">
+              <ExternalLink className="h-8 w-8 text-muted-foreground" />
+            </div>
+            <p className="text-lg font-medium">Nenhum projeto publicado ainda</p>
+            <p className="text-sm text-muted-foreground">
+              Em breve os projetos serão exibidos aqui.
+            </p>
+          </div>
+        ) : (
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            animate={isInView ? "visible" : "hidden"}
+            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {projects.map((project) => (
+              <motion.div
+                key={project.title}
+                variants={staggerItem}
+                className="group relative overflow-hidden rounded-xl border border-border bg-muted/30 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/10"
+              >
+                <ProjectGallery images={project.images} title={project.title} />
+
+                <div className="p-5">
+                  <div className="mb-2 flex items-center justify-between">
+                    <span className="text-xs text-muted-foreground font-mono">
+                      {project.category}
+                    </span>
+                    <Badge variant={statusVariant[project.status]}>
+                      {project.status}
+                    </Badge>
+                  </div>
+
+                  <h3 className="mb-2 text-lg font-semibold font-heading">{project.title}</h3>
+                  <p className="mb-4 text-sm text-muted-foreground line-clamp-2">
+                    {project.description}
+                  </p>
+
+                  <div className="mb-4 flex flex-wrap gap-1.5">
+                    {project.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md border border-border bg-background/50 px-2 py-0.5 text-xs font-mono text-muted-foreground transition-all duration-200 hover:border-primary/30 hover:bg-primary/10 hover:text-foreground"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex gap-2">
+                    {project.liveUrl && (
+                      <Button size="sm" asChild>
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" />
+                          Ver projeto
+                        </a>
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        )}
+      </div>
+    </section>
+  )
+}
