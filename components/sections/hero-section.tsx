@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { motion } from "framer-motion"
-import { ArrowRight, Mail, ChevronRight } from "lucide-react"
+import { Mail, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { TerminalWindow } from "@/components/ui/terminal-window"
@@ -16,7 +16,7 @@ import { useState } from "react"
 const heroTexts = [
   "Eu transformo ideias em software.",
   "Full Stack & Product Builder.",
-  "Founder at WGM Tech.",
+  "Disponível para projetos.",
 ]
 
 export function HeroSection() {
@@ -25,7 +25,7 @@ export function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center overflow-hidden pt-11"
+      className="relative min-h-screen flex items-center overflow-hidden pt-18"
     >
       <TerminalConsole mode="background" />
 
@@ -77,7 +77,7 @@ export function HeroSection() {
               <span className="text-muted-foreground/40">|</span>
               <span className="syntax-string">Product Builder</span>
               <span className="text-muted-foreground/40">|</span>
-              <span className="syntax-comment">Founder at WGM Tech</span>
+              <span className="syntax-comment">Disponível para projetos</span>
             </motion.div>
 
             <motion.div
@@ -112,7 +112,7 @@ export function HeroSection() {
               transition={{ duration: 0.5, delay: 0.6 }}
               className="flex items-center gap-3 text-xs font-mono text-muted-foreground"
             >
-              <span className="syntax-comment">// links</span>
+              <span className="syntax-comment">{"// links"}</span>
               <div className="h-px w-4 bg-border" />
               {[
                 { href: personalLinks.github, icon: GithubIcon, label: "GitHub" },

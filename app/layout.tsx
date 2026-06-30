@@ -25,7 +25,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Wesley Santuches | Desenvolvedor Full Stack",
   description:
-    "Portfólio profissional de Wesley Santuches, desenvolvedor full stack focado em softwares modernos, SaaS, dashboards, landing pages e soluções digitais pela WGM Tech Desenvolvimentos.",
+    "Portfólio profissional de Wesley Santuches, desenvolvedor full stack focado em softwares modernos, SaaS, dashboards, landing pages e soluções digitais.",
   keywords: [
     "Wesley Santuches",
     "Desenvolvedor Full Stack",
@@ -34,7 +34,6 @@ export const metadata: Metadata = {
     "TypeScript",
     "TailwindCSS",
     "Software Developer",
-    "WGM Tech Desenvolvimentos",
     "SaaS",
     "Dashboards",
     "Sistemas Web",
@@ -55,6 +54,10 @@ export const metadata: Metadata = {
   },
   robots: "index, follow",
   manifest: "/manifest.json",
+  icons: [
+    { rel: "icon", url: "/icon.svg", type: "image/svg+xml" },
+    { rel: "apple-touch-icon", url: "/icon.svg" },
+  ],
   appleWebApp: {
     capable: true,
     title: "Wesley.dev",

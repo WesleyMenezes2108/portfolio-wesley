@@ -1,8 +1,8 @@
 "use client"
 
-import { Mail, ExternalLink } from "lucide-react"
-import { SITE, COMPANY } from "@/lib/constants"
-import { personalLinks, companyLinks } from "@/data/links"
+import { Mail } from "lucide-react"
+import { SITE } from "@/lib/constants"
+import { personalLinks } from "@/data/links"
 import { GithubIcon, LinkedinIcon, InstagramIcon } from "@/lib/icons"
 
 export function Footer() {
@@ -11,7 +11,7 @@ export function Footer() {
   return (
     <footer>
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-8 sm:grid-cols-2">
           <div>
             <p className="mb-2 font-mono text-sm font-bold group w-fit">
               <span className="text-primary">{`</>`}</span> {SITE.tag}
@@ -23,35 +23,11 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="mb-3 text-xs font-mono text-muted-foreground uppercase tracking-wider">{COMPANY.name}</p>
-            <div className="flex flex-col gap-1.5">
-              <a
-                href={companyLinks.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-2 text-xs font-mono text-muted-foreground transition-all duration-200 hover:text-foreground w-fit"
-              >
-                <GithubIcon className="h-3 w-3 transition-colors group-hover:text-primary" />
-                GitHub da Empresa
-              </a>
-              <a
-                href={companyLinks.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-2 text-xs font-mono text-muted-foreground transition-all duration-200 hover:text-foreground w-fit"
-              >
-                <ExternalLink className="h-3 w-3 transition-colors group-hover:text-primary" />
-                Site
-              </a>
-            </div>
-          </div>
-
-          <div>
             <p className="mb-3 text-xs font-mono text-muted-foreground uppercase tracking-wider">Links</p>
             <div className="flex flex-col gap-1.5">
               <a href={personalLinks.github} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-2 text-xs font-mono text-muted-foreground transition-all duration-200 hover:text-foreground w-fit">
                 <GithubIcon className="h-3 w-3 transition-colors group-hover:text-primary" />
-                GitHub Pessoal
+                GitHub
               </a>
               <a href={personalLinks.linkedin} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-2 text-xs font-mono text-muted-foreground transition-all duration-200 hover:text-foreground w-fit">
                 <LinkedinIcon className="h-3 w-3 transition-colors group-hover:text-primary" />

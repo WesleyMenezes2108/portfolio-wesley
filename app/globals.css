@@ -24,6 +24,11 @@
   --color-editor-cursor: #7c3aed;
   --color-status-bar-bg: #007acc;
   --color-terminal-bg: rgba(30, 30, 30, 0.95);
+  --color-menu-bar-bg: #3c3c3c;
+  --color-menu-bar-hover: #454545;
+  --color-activity-bar-bg: #333333;
+  --color-tab-inactive: #2d2d2d;
+  --color-tab-hover: #353535;
   --color-syntax-keyword: #569cd6;
   --color-syntax-string: #ce9178;
   --color-syntax-function: #dcdcaa;

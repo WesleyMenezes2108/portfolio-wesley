@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils"
 
 interface FormData {
   name: string
-  company: string
   email: string
   subject: string
   type: string
@@ -21,7 +20,6 @@ export function FloatingWhatsApp() {
   const [sending, setSending] = useState(false)
   const [form, setForm] = useState<FormData>({
     name: "",
-    company: "",
     email: "",
     subject: "",
     type: "",
@@ -41,7 +39,6 @@ export function FloatingWhatsApp() {
       `*Novo contato pelo portfólio*`,
       ``,
       `*Nome:* ${form.name}`,
-      form.company ? `*Empresa:* ${form.company}` : "",
       `*Email:* ${form.email}`,
       form.subject ? `*Assunto:* ${form.subject}` : "",
       `*Tipo:* ${form.type}`,
@@ -58,7 +55,7 @@ export function FloatingWhatsApp() {
       window.open(url, "_blank", "noopener,noreferrer")
       setSending(false)
       setOpen(false)
-      setForm({ name: "", company: "", email: "", subject: "", type: "", description: "" })
+      setForm({ name: "", email: "", subject: "", type: "", description: "" })
     }, 600)
   }
 
@@ -131,64 +128,48 @@ export function FloatingWhatsApp() {
                   </div>
 
                   <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      <div>
-                        <label htmlFor="wa-name" className="mb-1.5 block text-sm font-medium text-muted-foreground">
-                          Nome <span className="text-red-400">*</span>
-                        </label>
-                        <input
-                          id="wa-name"
-                          type="text"
-                          required
-                          value={form.name}
-                          onChange={(e) => updateField("name", e.target.value)}
-                          placeholder="Seu nome completo"
-                          className="w-full rounded-lg border border-border bg-muted/50 px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor="wa-company" className="mb-1.5 block text-sm font-medium text-muted-foreground">
-                          Empresa <span className="text-muted-foreground/50">(opcional)</span>
-                        </label>
-                        <input
-                          id="wa-company"
-                          type="text"
-                          value={form.company}
-                          onChange={(e) => updateField("company", e.target.value)}
-                          placeholder="Sua empresa"
-                          className="w-full rounded-lg border border-border bg-muted/50 px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                        />
-                      </div>
+                    <div>
+                      <label htmlFor="wa-name" className="mb-1.5 block text-sm font-medium text-muted-foreground">
+                        Nome <span className="text-red-400">*</span>
+                      </label>
+                      <input
+                        id="wa-name"
+                        type="text"
+                        required
+                        value={form.name}
+                        onChange={(e) => updateField("name", e.target.value)}
+                        placeholder="Seu nome completo"
+                        className="w-full rounded-lg border border-border bg-muted/50 px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                      />
                     </div>
 
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      <div>
-                        <label htmlFor="wa-email" className="mb-1.5 block text-sm font-medium text-muted-foreground">
-                          Email <span className="text-red-400">*</span>
-                        </label>
-                        <input
-                          id="wa-email"
-                          type="email"
-                          required
-                          value={form.email}
-                          onChange={(e) => updateField("email", e.target.value)}
-                          placeholder="seu@email.com"
-                          className="w-full rounded-lg border border-border bg-muted/50 px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                        />
-                      </div>
-                      <div>
-                        <label htmlFor="wa-subject" className="mb-1.5 block text-sm font-medium text-muted-foreground">
-                          Assunto
-                        </label>
-                        <input
-                          id="wa-subject"
-                          type="text"
-                          value={form.subject}
-                          onChange={(e) => updateField("subject", e.target.value)}
-                          placeholder="Ex: Landing Page"
-                          className="w-full rounded-lg border border-border bg-muted/50 px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                        />
-                      </div>
+                    <div>
+                      <label htmlFor="wa-email" className="mb-1.5 block text-sm font-medium text-muted-foreground">
+                        Email <span className="text-red-400">*</span>
+                      </label>
+                      <input
+                        id="wa-email"
+                        type="email"
+                        required
+                        value={form.email}
+                        onChange={(e) => updateField("email", e.target.value)}
+                        placeholder="seu@email.com"
+                        className="w-full rounded-lg border border-border bg-muted/50 px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="wa-subject" className="mb-1.5 block text-sm font-medium text-muted-foreground">
+                        Assunto
+                      </label>
+                      <input
+                        id="wa-subject"
+                        type="text"
+                        value={form.subject}
+                        onChange={(e) => updateField("subject", e.target.value)}
+                        placeholder="Ex: Landing Page"
+                        className="w-full rounded-lg border border-border bg-muted/50 px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                      />
                     </div>
 
                     <div>

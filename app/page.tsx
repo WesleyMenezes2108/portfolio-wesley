@@ -1,7 +1,7 @@
-import { HeroSection } from "@/components/sections/hero-section"
+import { PageShell } from "@/components/ui/page-shell"
 import { Navbar } from "@/components/sections/navbar"
+import { HeroSection } from "@/components/sections/hero-section"
 import { AboutSection } from "@/components/sections/about-section"
-import { CompanySection } from "@/components/sections/company-section"
 import { ProjectsSection } from "@/components/sections/projects-section"
 import { SkillsSection } from "@/components/sections/skills-section"
 import { ProcessSection } from "@/components/sections/process-section"
@@ -14,39 +14,20 @@ import { ErrorBoundary } from "@/components/ui/error-boundary"
 
 export default function Home() {
   return (
-    <>
+    <PageShell>
       <Navbar />
       <FloatingWhatsApp />
-      <main>
-        <ErrorBoundary>
-          <HeroSection />
-        </ErrorBoundary>
-        <ErrorBoundary>
-          <AboutSection />
-        </ErrorBoundary>
-        <ErrorBoundary>
-          <CompanySection />
-        </ErrorBoundary>
-        <ErrorBoundary>
-          <ProjectsSection />
-        </ErrorBoundary>
-        <ErrorBoundary>
-          <SkillsSection />
-        </ErrorBoundary>
-        <ErrorBoundary>
-          <ProcessSection />
-        </ErrorBoundary>
-        <ErrorBoundary>
-          <DifferentiatorsSection />
-        </ErrorBoundary>
-        <ErrorBoundary>
-          <CtaSection />
-        </ErrorBoundary>
-        <ErrorBoundary>
-          <ContactForm />
-        </ErrorBoundary>
+      <main className="md:pl-12">
+        <ErrorBoundary><HeroSection /></ErrorBoundary>
+        <ErrorBoundary><AboutSection /></ErrorBoundary>
+        <ErrorBoundary><ProjectsSection /></ErrorBoundary>
+        <ErrorBoundary><SkillsSection /></ErrorBoundary>
+        <ErrorBoundary><ProcessSection /></ErrorBoundary>
+        <ErrorBoundary><DifferentiatorsSection /></ErrorBoundary>
+        <ErrorBoundary><CtaSection /></ErrorBoundary>
+        <ErrorBoundary><ContactForm /></ErrorBoundary>
       </main>
       <Footer />
-    </>
+    </PageShell>
   )
 }
