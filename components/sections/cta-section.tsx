@@ -5,6 +5,7 @@ import { ArrowRight, ExternalLink, Mail } from "lucide-react"
 import { GithubIcon } from "@/lib/icons"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
+import { TerminalWindow } from "@/components/ui/terminal-window"
 import { SITE } from "@/lib/constants"
 import { personalLinks } from "@/data/links"
 import { useScrollAnimation, scaleIn } from "@/hooks/use-scroll-animation"
@@ -24,47 +25,45 @@ export function CtaSection() {
           variants={scaleIn}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="card-glass mx-auto max-w-3xl rounded-2xl p-8 text-center sm:p-12 relative overflow-hidden"
+          className="mx-auto max-w-3xl"
         >
-          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-          <Badge variant="development" className="mb-4 mx-auto w-fit">
-            <span className="mr-1.5 h-1.5 w-1.5 rounded-full bg-accent" />
-            Disponível para projetos
-          </Badge>
+          <TerminalWindow title="~/contact.sh">
+            <div className="p-6 sm:p-8 text-center">
+              <Badge variant="development" className="mb-4 mx-auto w-fit font-mono text-xs">
+                <span className="mr-1.5 h-1.5 w-1.5 rounded-full bg-accent" />
+                $ ./contact.sh --available
+              </Badge>
 
-          <h2 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">
-            {SITE.ctaTitle}
-          </h2>
-          <p className="mx-auto mb-8 max-w-xl text-muted-foreground">
-            {SITE.ctaSubtext}
-          </p>
+              <h2 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">
+                <span className="syntax-comment">Vamos construir</span>{" "}
+                <span className="syntax-keyword">algo juntos?</span>
+              </h2>
+              <p className="mx-auto mb-8 max-w-xl text-muted-foreground font-mono text-xs sm:text-sm">
+                {SITE.ctaSubtext}
+              </p>
 
-          <div className="flex flex-wrap justify-center gap-3">
-            <Button asChild className="relative overflow-hidden group/btn">
-              <a href="#contact">
-                <Mail className="h-4 w-4" />
-                Entrar em contato
-              </a>
-            </Button>
-            <Button variant="outline" asChild>
-              <a href={personalLinks.github} target="_blank" rel="noopener noreferrer">
-                <GithubIcon className="h-4 w-4" />
-                Ver GitHub
-              </a>
-            </Button>
-            <Button variant="outline" asChild>
-              <a href="#projects">
-                <ArrowRight className="h-4 w-4" />
-                Ver projetos
-              </a>
-            </Button>
-            <Button variant="ghost" asChild>
-              <a href="#company">
-                <ExternalLink className="h-4 w-4" />
-                Conhecer {SITE.companyDescription.split(" ")[0]}
-              </a>
-            </Button>
-          </div>
+              <div className="flex flex-wrap justify-center gap-3">
+                <Button asChild className="font-mono text-xs">
+                  <a href="#contact">
+                    <Mail className="h-3.5 w-3.5" />
+                    ./contact.sh
+                  </a>
+                </Button>
+                <Button variant="outline" asChild className="font-mono text-xs">
+                  <a href={personalLinks.github} target="_blank" rel="noopener noreferrer">
+                    <GithubIcon className="h-3.5 w-3.5" />
+                    gh profile
+                  </a>
+                </Button>
+                <Button variant="outline" asChild className="font-mono text-xs">
+                  <a href="#projects">
+                    <ArrowRight className="h-3.5 w-3.5" />
+                    view --projects
+                  </a>
+                </Button>
+              </div>
+            </div>
+          </TerminalWindow>
         </motion.div>
       </div>
     </section>

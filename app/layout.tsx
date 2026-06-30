@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google"
+import { Analytics } from "@vercel/analytics/react"
+import { PwaRegister } from "@/components/ui/pwa-register"
 import "./globals.css"
 
 const inter = Inter({
@@ -52,6 +54,16 @@ export const metadata: Metadata = {
       "Portfólio profissional de Wesley Santuches, desenvolvedor full stack focado em softwares modernos.",
   },
   robots: "index, follow",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    title: "Wesley.dev",
+    statusBarStyle: "black-translucent",
+  },
+}
+
+export const viewport = {
+  themeColor: "#7c3aed",
 }
 
 export default function RootLayout({
@@ -65,6 +77,8 @@ export default function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full scroll-smooth`}
     >
       <body className="min-h-full bg-background font-sans text-foreground antialiased selection:bg-primary/30 selection:text-foreground">
+        <PwaRegister />
+        <Analytics />
         {children}
       </body>
     </html>

@@ -1,25 +1,11 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Code2, Server, Wrench, Palette } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
-import { skills } from "@/data/skills"
+import { TerminalWindow } from "@/components/ui/terminal-window"
 import { SkillMarquee } from "@/components/ui/skill-marquee"
+import { skills } from "@/data/skills"
 import { useScrollAnimation, fadeInUp, staggerContainer, staggerItem } from "@/hooks/use-scroll-animation"
-
-const categoryAccents: Record<string, string> = {
-  Frontend: "from-primary to-transparent",
-  Backend: "from-secondary to-transparent",
-  Ferramentas: "from-accent to-transparent",
-  "Produto & Design": "from-pink-500 to-transparent",
-}
-
-const categoryIcons: Record<string, React.ComponentType<{ className?: string }>> = {
-  Frontend: Code2,
-  Backend: Server,
-  Ferramentas: Wrench,
-  "Produto & Design": Palette,
-}
 
 export function SkillsSection() {
   const { ref, isInView } = useScrollAnimation()
@@ -35,17 +21,16 @@ export function SkillsSection() {
           animate={isInView ? "visible" : "hidden"}
           className="mb-12 text-center"
         >
-          <Badge variant="secondary" className="mb-4">
-            Stack & Skills
+          <Badge variant="secondary" className="mb-4 font-mono text-xs">
+            ~/tech-stack.json
           </Badge>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Tecnologias &{" "}
-            <span className="text-gradient">
-              Ferramentas
-            </span>
+            <span className="syntax-keyword">Tecnologias</span>
+            <span className="text-muted-foreground/40 mx-2">&</span>
+            <span className="syntax-string">Ferramentas</span>
           </h2>
-          <p className="mt-3 text-muted-foreground">
-            Stack moderna para produtos digitais completos
+          <p className="mt-3 text-muted-foreground font-mono text-xs">
+            {"// Stack moderna para produtos digitais completos"}
           </p>
         </motion.div>
 
@@ -53,40 +38,37 @@ export function SkillsSection() {
           variants={staggerContainer}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
         >
-          {skills.map((category) => {
-            const Icon = categoryIcons[category.category]
-            return (
-              <motion.div
-                key={category.category}
-                variants={staggerItem}
-                className="rounded-xl border border-border bg-muted/30 transition-all duration-300 hover:border-primary/20 hover:-translate-y-1 overflow-hidden"
-              >
-                <div className={`h-1 w-full bg-gradient-to-r ${categoryAccents[category.category] || "from-primary to-transparent"}`} />
-                <div className="p-6">
-                  <div className="mb-4 flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20">
-                      {Icon && <Icon className="h-4 w-4 text-primary" />}
-                    </div>
-                    <h3 className="font-semibold text-primary font-heading">
-                      {category.category}
-                    </h3>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
+          {skills.map((category) => (
+            <motion.div key={category.category} variants={staggerItem}>
+              <TerminalWindow title={`~/stack/${category.category.toLowerCase().replace(/\s+/g, "-")}.json`}>
+                <div className="p-4 font-mono text-xs">
+                  <p className="syntax-comment mb-2">
+                    {"// "}{category.category}
+                  </p>
+                  <p className="text-muted-foreground mb-1">
+                    <span className="syntax-keyword">&quot;skills&quot;</span>
+                    <span className="text-foreground">: [</span>
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 pl-4 mb-1">
                     {category.items.map((item) => (
                       <span
                         key={item}
-                        className="rounded-md border border-border bg-background/50 px-2.5 py-1 text-xs font-mono text-muted-foreground transition-all duration-200 hover:border-primary/40 hover:bg-primary/15 hover:text-foreground hover:scale-105"
+                        className="rounded border border-border/50 bg-muted/20 px-2 py-0.5 text-muted-foreground transition-all duration-200 hover:border-primary/30 hover:bg-primary/10 hover:text-foreground"
                       >
-                        {item}
+                        <span className="syntax-string">&quot;{item}&quot;</span>
                       </span>
                     ))}
                   </div>
+                  <p className="text-muted-foreground">
+                    <span className="text-foreground">]</span>
+                    <span className="syntax-comment">{" // "}{category.items.length} items</span>
+                  </p>
                 </div>
-              </motion.div>
-            )
-          })}
+              </TerminalWindow>
+            </motion.div>
+          ))}
         </motion.div>
 
         <SkillMarquee />

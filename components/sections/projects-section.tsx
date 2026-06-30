@@ -6,6 +6,7 @@ import Image from "next/image"
 import { ExternalLink, ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
+import { TerminalWindow } from "@/components/ui/terminal-window"
 import { projects, type ProjectStatus } from "@/data/projects"
 import { useScrollAnimation, fadeInUp, staggerContainer, staggerItem } from "@/hooks/use-scroll-animation"
 
@@ -90,32 +91,37 @@ export function ProjectsSection() {
           variants={fadeInUp}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="mb-12 text-center"
+          className="mb-12"
         >
-          <Badge variant="production" className="mb-4">
-            Projetos
-          </Badge>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Projetos em{" "}
-            <span className="text-gradient-accent">
-              Destaque
-            </span>
-          </h2>
-          <p className="mt-3 text-muted-foreground">
-            Produtos digitais que construí do zero ao deploy
-          </p>
+          <TerminalWindow title="~/projects/ — File Explorer">
+            <div className="p-6 text-center">
+              <Badge variant="production" className="mb-4 font-mono text-xs">
+                ~/projects/
+              </Badge>
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+                <span className="syntax-keyword">Projetos</span>{" "}
+                <span className="syntax-comment">em</span>{" "}
+                <span className="syntax-string">Destaque</span>
+              </h2>
+              <p className="mt-3 text-muted-foreground font-mono text-xs">
+                {"// Produtos digitais que construí do zero ao deploy"}
+              </p>
+            </div>
+          </TerminalWindow>
         </motion.div>
 
         {projects.length === 0 ? (
-          <div className="flex flex-col items-center gap-3 py-20 text-center">
-            <div className="rounded-full border border-border bg-muted/50 p-4">
-              <ExternalLink className="h-8 w-8 text-muted-foreground" />
+          <TerminalWindow title="~/projects/ — empty">
+            <div className="flex flex-col items-center gap-3 py-16 text-center">
+              <div className="rounded-full border border-border bg-muted/50 p-4">
+                <ExternalLink className="h-8 w-8 text-muted-foreground" />
+              </div>
+              <p className="text-sm font-mono text-muted-foreground">Nenhum projeto encontrado</p>
+              <p className="text-xs font-mono text-muted-foreground/60">
+                {"// Adicione projetos em data/projects.ts"}
+              </p>
             </div>
-            <p className="text-lg font-medium">Nenhum projeto publicado ainda</p>
-            <p className="text-sm text-muted-foreground">
-              Em breve os projetos serão exibidos aqui.
-            </p>
-          </div>
+          </TerminalWindow>
         ) : (
           <motion.div
             variants={staggerContainer}
@@ -127,9 +133,9 @@ export function ProjectsSection() {
               <motion.div
                 key={project.title}
                 variants={staggerItem}
-                className="group relative overflow-hidden rounded-xl border border-border bg-muted/30 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/10"
               >
-                <ProjectGallery images={project.images} title={project.title} />
+                <TerminalWindow title={`~/projects/${project.title.toLowerCase().replace(/\s+/g, "-")}/`}>
+                  <ProjectGallery images={project.images} title={project.title} />
 
                 <div className="p-5">
                   <div className="mb-2 flex items-center justify-between">
@@ -170,8 +176,9 @@ export function ProjectsSection() {
                         </a>
                       </Button>
                     )}
+                    </div>
                   </div>
-                </div>
+                </TerminalWindow>
               </motion.div>
             ))}
           </motion.div>

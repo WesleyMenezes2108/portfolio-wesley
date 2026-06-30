@@ -4,6 +4,7 @@ import { useRef } from "react"
 import { motion, useInView } from "framer-motion"
 import { Lightbulb, FileText, Workflow, Palette, Code2, Database, Bug, Rocket } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
+import { TerminalWindow } from "@/components/ui/terminal-window"
 import { SITE } from "@/lib/constants"
 import { useScrollAnimation, fadeInUp } from "@/hooks/use-scroll-animation"
 
@@ -101,20 +102,22 @@ export function ProcessSection() {
           variants={fadeInUp}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="mb-14 text-center"
+          className="mx-auto max-w-2xl mb-14"
         >
-          <Badge variant="default" className="mb-4">
-            Processo
-          </Badge>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Como eu{" "}
-            <span className="text-gradient">
-              trabalho
-            </span>
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
-            {SITE.processDescription}
-          </p>
+          <TerminalWindow title="~/process/pipeline.md">
+            <div className="p-6 text-center">
+              <Badge variant="default" className="mb-4 font-mono text-xs">
+                ~/process/pipeline
+              </Badge>
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+                <span className="syntax-comment">Como eu</span>{" "}
+                <span className="syntax-keyword">trabalho</span>
+              </h2>
+              <p className="mx-auto mt-3 max-w-2xl text-muted-foreground font-mono text-xs sm:text-sm">
+                {SITE.processDescription}
+              </p>
+            </div>
+          </TerminalWindow>
         </motion.div>
 
         <div className="flex flex-col lg:hidden">

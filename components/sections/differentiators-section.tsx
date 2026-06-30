@@ -3,6 +3,7 @@
 import { motion } from "framer-motion"
 import { Lightbulb, Rocket, Palette, Code2, Gauge, Zap, LayoutDashboard, Bot } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
+import { TerminalWindow } from "@/components/ui/terminal-window"
 import { useScrollAnimation, fadeInUp, staggerContainer, staggerItem } from "@/hooks/use-scroll-animation"
 
 const differentiators = [
@@ -14,17 +15,6 @@ const differentiators = [
   { icon: LayoutDashboard, label: "SaaS & Dashboards", desc: "Experiência em produtos digitais complexos" },
   { icon: Bot, label: "IA no Desenvolvimento", desc: "Uso estratégico de IA para acelerar entregas" },
   { icon: Rocket, label: "Deploy em Produção", desc: "Do ambiente local ao ar em produção" },
-]
-
-const accentColors = [
-  "from-primary/25 to-secondary/20 group-hover:from-primary/40 group-hover:to-secondary/30",
-  "from-secondary/25 to-accent/20 group-hover:from-secondary/40 group-hover:to-accent/30",
-  "from-accent/25 to-primary/20 group-hover:from-accent/40 group-hover:to-primary/30",
-  "from-pink-500/25 to-primary/20 group-hover:from-pink-500/40 group-hover:to-primary/30",
-  "from-primary/25 to-pink-500/20 group-hover:from-primary/40 group-hover:to-pink-500/30",
-  "from-secondary/25 to-primary/20 group-hover:from-secondary/40 group-hover:to-primary/30",
-  "from-accent/25 to-secondary/20 group-hover:from-accent/40 group-hover:to-secondary/30",
-  "from-primary/25 to-accent/20 group-hover:from-primary/40 group-hover:to-accent/30",
 ]
 
 export function DifferentiatorsSection() {
@@ -41,17 +31,15 @@ export function DifferentiatorsSection() {
           animate={isInView ? "visible" : "hidden"}
           className="mb-12 text-center"
         >
-          <Badge variant="mvp" className="mb-4">
-            Diferenciais
+          <Badge variant="mvp" className="mb-4 font-mono text-xs">
+            ~/features/differentiators
           </Badge>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Por que trabalhar{" "}
-            <span className="text-gradient">
-              comigo
-            </span>
+            <span className="syntax-comment">Por que trabalhar</span>{" "}
+            <span className="syntax-keyword">comigo</span>
           </h2>
-          <p className="mt-3 text-muted-foreground">
-            Mais que código — soluções digitais completas
+          <p className="mt-3 text-muted-foreground font-mono text-xs">
+            {"// Mais que código — soluções digitais completas"}
           </p>
         </motion.div>
 
@@ -59,7 +47,7 @@ export function DifferentiatorsSection() {
           variants={staggerContainer}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
         >
           {differentiators.map((item, i) => {
             const Icon = item.icon
@@ -67,24 +55,22 @@ export function DifferentiatorsSection() {
               <motion.div
                 key={item.label}
                 variants={staggerItem}
-                whileHover={{ y: -6 }}
-                transition={{ type: "spring", stiffness: 300, damping: 15 }}
-                className="relative rounded-xl border border-border bg-muted/20 p-6 transition-all duration-200 hover:border-primary/25 hover:shadow-xl hover:shadow-primary/10 group overflow-hidden"
               >
-                <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-                <span className="absolute top-3 right-3 text-[10px] font-mono font-bold text-muted-foreground/20 select-none">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-
-                <div className={`mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br transition-all duration-300 ${accentColors[i]}`}>
-                  <Icon className="h-5 w-5 text-primary icon-glow" />
-                </div>
-
-                <h3 className="mb-1.5 font-semibold font-heading">{item.label}</h3>
-                <p className="text-xs text-muted-foreground/80 font-mono leading-relaxed">
-                  {item.desc}
-                </p>
+                <TerminalWindow title={`~/features/${item.label.toLowerCase().replace(/\s+/g, "-")}.ts`}>
+                  <div className="p-5">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20">
+                        <Icon className="h-4 w-4 text-primary" />
+                      </div>
+                      <h3 className="text-sm font-semibold font-mono">{item.label}</h3>
+                    </div>
+                    <p className="text-xs text-muted-foreground font-mono">
+                      <span className="syntax-comment">{"// "}</span>
+                      {item.desc}
+                    </p>
+                    <p className="mt-2 text-[10px] font-mono syntax-number">index: {i + 1}</p>
+                  </div>
+                </TerminalWindow>
               </motion.div>
             )
           })}

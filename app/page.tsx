@@ -10,21 +10,41 @@ import { CtaSection } from "@/components/sections/cta-section"
 import { ContactForm } from "@/components/sections/contact-form"
 import { Footer } from "@/components/sections/footer"
 import { FloatingWhatsApp } from "@/components/ui/floating-whatsapp"
+import { ErrorBoundary } from "@/components/ui/error-boundary"
+
 export default function Home() {
   return (
     <>
       <Navbar />
       <FloatingWhatsApp />
       <main>
-        <HeroSection />
-        <AboutSection />
-        <CompanySection />
-        <ProjectsSection />
-        <SkillsSection />
-        <ProcessSection />
-        <DifferentiatorsSection />
-        <CtaSection />
-        <ContactForm />
+        <ErrorBoundary>
+          <HeroSection />
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <AboutSection />
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <CompanySection />
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <ProjectsSection />
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <SkillsSection />
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <ProcessSection />
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <DifferentiatorsSection />
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <CtaSection />
+        </ErrorBoundary>
+        <ErrorBoundary>
+          <ContactForm />
+        </ErrorBoundary>
       </main>
       <Footer />
     </>
